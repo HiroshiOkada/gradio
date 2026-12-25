@@ -1,11 +1,80 @@
 import { defineConfig } from 'vitepress'
-import { readFileSync, existsSync } from 'fs'
+import { readFileSync, existsSync, readdirSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const repoRoot = join(__dirname, '..')
 const demoDir = join(repoRoot, 'demo')
+const guidesJaRoot = join(repoRoot, 'guides-ja')
+
+// セクション名（ディレクトリ名 → 表示名）
+const sectionNames = {
+  '01_getting-started': '入門',
+  '02_building-interfaces': 'インターフェースの構築',
+  '03_building-with-blocks': 'Blocks の構築',
+  '04_additional-features': '追加機能',
+  '05_chatbots': 'チャットボット',
+  '06_data-science-and-plots': 'データサイエンスとプロット',
+  '07_streaming': 'ストリーミング',
+  '08_custom-components': 'カスタムコンポーネント',
+  '09_gradio-clients-and-lite': 'Gradio クライアントと Lite',
+  '10_mcp': 'MCP',
+  '11_other-tutorials': 'その他のチュートリアル',
+}
+
+// ファイル先頭の "# " 見出しをページタイトルとして使う
+function getPageTitle(filePath, fallback) {
+  try {
+    const lines = readFileSync(filePath, 'utf-8').split('\n')
+    for (const line of lines) {
+      const t = line.trim()
+      if (t.startsWith('# ')) return t.slice(2).trim()
+      if (t) break
+    }
+  } catch {
+    /* ignore */
+  }
+  return fallback
+}
+
+// サイドバーを guides-ja/ の実際のファイルから自動生成する
+// （手書きのマップはリンク drift で 404 を起こすため、実ファイル基準にする）
+function generateSidebar() {
+  const sidebar = {}
+  if (!existsSync(guidesJaRoot)) return sidebar
+
+  const dirs = readdirSync(guidesJaRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && d.name !== 'public' && d.name !== 'assets')
+    .map((d) => d.name)
+    .sort()
+
+  for (const dir of dirs) {
+    const files = readdirSync(join(guidesJaRoot, dir))
+      .filter((f) => f.endsWith('.md'))
+      .sort()
+    sidebar[`/${dir}/`] = [
+      {
+        text: sectionNames[dir] || dir.replace(/^\d+_/, '').replace(/-/g, ' '),
+        collapsed: false,
+        items: files.map((f) => ({
+          text: getPageTitle(join(guidesJaRoot, dir, f), f.replace(/\.md$/, '')),
+          link: `/${dir}/${f.replace(/\.md$/, '')}`,
+        })),
+      },
+    ]
+  }
+
+  // ホームページ
+  sidebar['/'] = [
+    {
+      text: 'ホーム',
+      items: [{ text: 'はじめに', link: '/' }],
+    },
+  ]
+
+  return sidebar
+}
 
 // demo/<id>/run.py のコードをキャッシュして読み込む
 const codeCache = new Map()
@@ -22,86 +91,6 @@ function loadDemoCode(id) {
   }
   codeCache.set(id, code)
   return code
-}
-
-// ディレクトリ構造からサイドバーを生成
-function generateSidebar() {
-  const sidebar = {}
-  const dirs = [
-    '01_getting-started',
-    '02_building-interfaces',
-    '03_building-with-blocks',
-    '04_additional-features',
-    '05_chatbots',
-    '06_data-science-and-plots',
-    '07_streaming',
-    '08_custom-components',
-    '09_gradio-clients-and-lite',
-    '10_mcp',
-    '11_other-tutorials',
-  ]
-
-  for (const dir of dirs) {
-    const baseName = dir.replace(/\d+_/, '')
-    sidebar[`/${dir}/`] = [
-      { text: baseName, items: getFiles(dir) }
-    ]
-  }
-
-  // ホームページ
-  sidebar['/'] = [
-    {
-      text: 'ホーム',
-      items: [
-        { text: 'はじめに', link: '/' },
-      ]
-    }
-  ]
-
-  return sidebar
-}
-
-function getFiles(dir) {
-  // 各ディレクトリの主要ページへのリンク
-  const dirMap = {
-    '01_getting-started': [
-      { text: 'クイックスタート', link: '/01_getting-started/01_quickstart' },
-    ],
-    '02_building-interfaces': [
-      { text: 'Interface クラス', link: '/02_building-interfaces/00_the-interface-class' },
-      { text: 'ブロックとイベントリスナー', link: '/02_building-interfaces/01_blocks-and-event-listeners' },
-      { text: 'Blocks クラス', link: '/02_building-interfaces/02_the-blocks-class' },
-    ],
-    '03_building-with-blocks': [
-      { text: 'ブロックの構築', link: '/03_building-with-blocks/01_blocks-and-event-listeners' },
-    ],
-    '04_additional-features': [
-      { text: '追加機能', link: '/04_additional-features/01_queuing' },
-    ],
-    '05_chatbots': [
-      { text: 'チャットボット', link: '/05_chatbots/01_creating-a-chatbot-fast' },
-    ],
-    '06_data-science-and-plots': [
-      { text: 'データサイエンスとプロット', link: '/06_data-science-and-plots/01_creating-plots' },
-    ],
-    '07_streaming': [
-      { text: 'ストリーミング', link: '/07_streaming/01_streaming-ai-generated-audio' },
-    ],
-    '08_custom-components': [
-      { text: 'カスタムコンポーネント', link: '/08_custom-components/01_custom-components-in-five-minutes' },
-    ],
-    '09_gradio-clients-and-lite': [
-      { text: 'Gradio クライアント', link: '/09_gradio-clients-and-lite/01_getting-started-with-the-python-client' },
-    ],
-    '10_mcp': [
-      { text: 'MCP サーバー', link: '/10_mcp/01_building-mcp-server-with-gradio' },
-    ],
-    '11_other-tutorials': [
-      { text: 'その他のチュートリアル', link: '/11_other-tutorials/01_using-hugging-face-integrations' },
-    ],
-  }
-
-  return dirMap[dir] || []
 }
 
 export default defineConfig({

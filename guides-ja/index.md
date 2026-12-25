@@ -15,8 +15,12 @@ Gradio は、機械学習モデルやデータサイエンス アプリケーシ
 ### インターフェースの構築
 
 - [Interface クラス](/02_building-interfaces/00_the-interface-class)
-- [ブロックとイベントリスナー](/02_building-interfaces/01_blocks-and-event-listeners)
-- [Blocks クラス](/02_building-interfaces/02_the-blocks-class)
+- [Interface の状態](/02_building-interfaces/03_interface-state)
+- [リアクティブなインターフェース](/02_building-interfaces/04_reactive-interfaces)
+
+### Blocks の構築
+
+- [ブロックとイベントリスナー](/03_building-with-blocks/01_blocks-and-event-listeners)
 
 ### 高度な機能
 
