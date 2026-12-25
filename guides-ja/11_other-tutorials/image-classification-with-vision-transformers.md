@@ -45,6 +45,7 @@ gr.Interface.load(
 これにより、以下のようなインターフェースが生成され、ブラウザで直接試せます。画像を入力すると、自動的に前処理されHugging Face Hub APIに送信され、モデルに通されて人間が解釈可能な予測として返されます。自分の画像をアップロードしてみてください！
 
 <gradio-app space="gradio/vision-transformer">
+</gradio-app>
 
 ---
 

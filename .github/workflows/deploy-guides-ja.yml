@@ -1,0 +1,66 @@
+name: Deploy guides-ja to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'guides-ja/**'
+      - '.vitepress/**'
+      - 'demo/**'
+      - '.github/workflows/deploy-guides-ja.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # リポジトリ直下の package.json は gradio 本体（pnpm ワークスペース）のもので
+      # npm install が使えないため、VitePress だけを別のディレクトリに独立インストールする
+      - name: Install VitePress (standalone)
+        run: |
+          mkdir -p /tmp/vp
+          cd /tmp/vp
+          npm init -y > /dev/null
+          npm install vitepress@1.6.4
+
+      - name: Link node_modules into workspace
+        run: ln -s /tmp/vp/node_modules "$GITHUB_WORKSPACE/node_modules"
+
+      - name: Build with VitePress
+        run: npx vitepress build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
