@@ -26,12 +26,12 @@ function generateSidebar() {
     ]
   }
 
-  // トップレベルに README
+  // ホームページ
   sidebar['/'] = [
     {
-      text: '日本語ガイド',
+      text: 'ホーム',
       items: [
-        { text: 'はじめに', link: '/guides-ja/README' },
+        { text: 'はじめに', link: '/' },
       ]
     }
   ]
@@ -40,69 +40,46 @@ function generateSidebar() {
 }
 
 function getFiles(dir) {
-  const files = [
-    '01_quickstart',
-    '00_the-interface-class',
-    '01_the-blocks-class',
-    '02_the-interface-class',
-    '03_interface-state',
-    '04_gradio-and-github',
-    '05_building-with-interfaces',
-    '00_blocks-and-event-listeners',
-    '01_gradio-blocks',
-    '02_layouts',
-    '03_styling',
-    '04_variables',
-    '05_theming',
-    '06_blocks-api',
-    '07_blocks-examples',
-    '00_additional-features',
-    '01_customization',
-    '02_descriptive-content',
-    '03_events',
-    '04_event-listeners',
-    '05_multiple-listeners',
-    '06_reacting-to-events',
-    '07_reacting-to-events-advanced',
-    '08_custom-events',
-    '09_custom-components',
-    '10_custom-events-advanced',
-    '11_react-to-events-advanced',
-    '12_react-to-events-advanced-2',
-    '13_react-to-events-advanced-3',
-    '14_react-to-events-advanced-4',
-    '15_react-to-events-advanced-5',
-    '16_react-to-events-advanced-6',
-    '17_react-to-events-advanced-7',
-    '18_react-to-events-advanced-8',
-    '01_quickstart',
-    '02_blocks',
-    '03_custom-components',
-    '04_additional-features',
-    '05_chatbots',
-    '06_data-science-and-plots',
-    '07_streaming',
-    '08_custom-components',
-    '09_gradio-clients-and-lite',
-    '10_mcp',
-    '11_other-tutorials',
-  ]
-
-  // 実際のファイル名を使う
-  const fileMap = {
+  // 各ディレクトリのインデックスページへのリンクを返す
+  const dirMap = {
     '01_getting-started': [
       { text: 'クイックスタート', link: '/guides-ja/01_getting-started/01_quickstart' },
     ],
     '02_building-interfaces': [
-      { text: 'インターフェースクラス', link: '/guides-ja/02_building-interfaces/00_the-interface-class' },
+      { text: 'Interface クラス', link: '/guides-ja/02_building-interfaces/00_the-interface-class' },
       { text: 'ブロックとイベントリスナー', link: '/guides-ja/02_building-interfaces/01_blocks-and-event-listeners' },
       { text: 'Blocks クラス', link: '/guides-ja/02_building-interfaces/02_the-blocks-class' },
-      { text: 'インターフェースクラス', link: '/guides-ja/02_building-interfaces/03_interface-state' },
-      { text: 'Gradio と GitHub', link: '/guides-ja/02_building-interfaces/04_gradio-and-github' },
+    ],
+    '03_building-with-blocks': [
+      { text: 'ブロックの構築', link: '/guides-ja/03_building-with-blocks/01_blocks-and-event-listeners' },
+    ],
+    '04_additional-features': [
+      { text: '追加機能', link: '/guides-ja/04_additional-features/01_queuing' },
+    ],
+    '05_chatbots': [
+      { text: 'チャットボット', link: '/guides-ja/05_chatbots/01_creating-a-chatbot-fast' },
+    ],
+    '06_data-science-and-plots': [
+      { text: 'データサイエンスとプロット', link: '/guides-ja/06_data-science-and-plots/01_creating-plots' },
+    ],
+    '07_streaming': [
+      { text: 'ストリーミング', link: '/guides-ja/07_streaming/01_streaming-ai-generated-audio' },
+    ],
+    '08_custom-components': [
+      { text: 'カスタムコンポーネント', link: '/guides-ja/08_custom-components/01_custom-components-in-five-minutes' },
+    ],
+    '09_gradio-clients-and-lite': [
+      { text: 'Gradio クライアント', link: '/guides-ja/09_gradio-clients-and-lite/01_getting-started-with-the-python-client' },
+    ],
+    '10_mcp': [
+      { text: 'MCP サーバー', link: '/guides-ja/10_mcp/01_building-mcp-server-with-gradio' },
+    ],
+    '11_other-tutorials': [
+      { text: 'その他のチュートリアル', link: '/guides-ja/11_other-tutorials/01_using-hugging-face-integrations' },
     ],
   }
 
-  return fileMap[dir] || []
+  return dirMap[dir] || []
 }
 
 export default defineConfig({
