@@ -37,7 +37,7 @@ jobs:
       - name: Copy assets
         run: |
           mkdir -p .vitepress/public/assets
-          cp -r guides-ja/assets/* .vitepress/public/assets/
+          cp -r docs/guides-ja/assets/* .vitepress/public/assets/ || true
 
       - name: Build with VitePress
         run: npx vitepress build
