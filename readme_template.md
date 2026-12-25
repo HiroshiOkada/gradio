@@ -1,3 +1,15 @@
+> [!IMPORTANT]
+> **このリポジトリは [gradio-app/gradio](https://github.com/gradio-app/gradio) のフォークであり、Gradio ガイドの日本語訳ページを公開することだけのためのものです。**
+>
+> - 🌐 公開サイト: **https://hiroshiokada.github.io/gradio/** （VitePress + GitHub Actions で自動ビルド）
+> - 📖 日本語訳ガイドのソース: [`guides-ja/`](guides-ja/)
+> - 🔧 公開の仕組み・構築の経緯・教訓: [PUBLISHING.md](PUBLISHING.md)
+> - 以下は Upstream の英語 README のままです（参考用）。
+>
+> *This repository is a fork of [gradio-app/gradio](https://github.com/gradio-app/gradio) that exists solely to publish Japanese translations of the Gradio guides at **https://hiroshiokada.github.io/gradio/** (built with VitePress from [`guides-ja/`](guides-ja/) via GitHub Actions). See [PUBLISHING.md](PUBLISHING.md) for the build setup and lessons learned. The English README below is kept as-is from upstream.*
+
+---
+
 <div align="center">
 <a href="https://gradio.app">
 <img src="readme_files/gradio.svg" alt="gradio" width=350>
