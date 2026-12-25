@@ -80,7 +80,7 @@ gr.Interface(fn=predict,
 これにより、以下のようなインターフェースが生成されます。ブラウザで直接試せます（自分の例をアップロードしてみてください！）：
 
 <gradio-app space="gradio/pytorch-image-classifier">
-
+</gradio-app>
 
 ---
 

@@ -102,16 +102,6 @@ Webコンポーネントで埋め込むには：
 ></gradio-app>
 ```
 
-<script>
-fetch("https://pypi.org/pypi/gradio/json"
-).then(r => r.json()
-).then(obj => {
-    let v = obj.info.version;
-    content = document.querySelector('.prose');
-    content.innerHTML = content.innerHTML.replaceAll("{GRADIO_VERSION}", v);
-});
-</script>
-
 Webコンポーネントがどのように見えるかの例は、[Gradioランディングページ](https://www.gradio.app)で確認できます。
 
 `<gradio-app>`タグに渡す属性を使用して、Webコンポーネントの外観と動作をカスタマイズすることもできます：

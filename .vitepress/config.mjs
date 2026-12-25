@@ -21,7 +21,7 @@ function generateSidebar() {
 
   for (const dir of dirs) {
     const baseName = dir.replace(/\d+_/, '')
-    sidebar[`/${dir}/`] = [
+    sidebar[`/guides-ja/${dir}/`] = [
       { text: baseName, items: getFiles(dir) }
     ]
   }
@@ -31,7 +31,7 @@ function generateSidebar() {
     {
       text: '日本語ガイド',
       items: [
-        { text: 'はじめに', link: '/README' },
+        { text: 'はじめに', link: '/guides-ja/README' },
       ]
     }
   ]
@@ -91,14 +91,14 @@ function getFiles(dir) {
   // 実際のファイル名を使う
   const fileMap = {
     '01_getting-started': [
-      { text: 'クイックスタート', link: '/01_getting-started/01_quickstart' },
+      { text: 'クイックスタート', link: '/guides-ja/01_getting-started/01_quickstart' },
     ],
     '02_building-interfaces': [
-      { text: 'インターフェースクラス', link: '/02_building-interfaces/00_the-interface-class' },
-      { text: 'ブロックとイベントリスナー', link: '/02_building-interfaces/01_blocks-and-event-listeners' },
-      { text: 'Blocks クラス', link: '/02_building-interfaces/02_the-blocks-class' },
-      { text: 'インターフェースクラス', link: '/02_building-interfaces/03_interface-state' },
-      { text: 'Gradio と GitHub', link: '/02_building-interfaces/04_gradio-and-github' },
+      { text: 'インターフェースクラス', link: '/guides-ja/02_building-interfaces/00_the-interface-class' },
+      { text: 'ブロックとイベントリスナー', link: '/guides-ja/02_building-interfaces/01_blocks-and-event-listeners' },
+      { text: 'Blocks クラス', link: '/guides-ja/02_building-interfaces/02_the-blocks-class' },
+      { text: 'インターフェースクラス', link: '/guides-ja/02_building-interfaces/03_interface-state' },
+      { text: 'Gradio と GitHub', link: '/guides-ja/02_building-interfaces/04_gradio-and-github' },
     ],
   }
 
@@ -108,9 +108,11 @@ function getFiles(dir) {
 export default defineConfig({
   title: 'Gradio 日本語ガイド',
   description: 'Gradio の公式ガイドの日本語翻訳',
+  srcDir: 'docs',
   base: '/',
   cleanUrls: true,
   lastUpdated: true,
+  ignoreDeadLinks: true,
 
   themeConfig: {
     logo: '/assets/logo.png',
@@ -127,7 +129,7 @@ export default defineConfig({
       copyright: 'Copyright © 2025 Gradio',
     },
   },
-	
+
   markdown: {
     config(md) {
       // $demo_* タグを HuggingFace embed に変換
@@ -152,5 +154,5 @@ export default defineConfig({
       })
     },
   },
-})
 
+})
