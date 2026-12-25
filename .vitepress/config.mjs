@@ -108,7 +108,10 @@ export default defineConfig({
   title: 'Gradio 日本語ガイド',
   description: 'Gradio の公式ガイドの日本語翻訳',
   srcDir: 'guides-ja',
-  base: '/',
+  // GitHub Pages のプロジェクトページ（https://<user>.github.io/gradio/）では
+  // base にリポジトリ名が必要。'/'' のままだと CSS/JS や内部リンクが
+  // /gradio なしで解決され 404 になる
+  base: '/gradio/',
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: true,
